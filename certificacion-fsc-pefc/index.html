@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Certificación FSC y PEFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1713);--ink:light-dark(#16211b,#e8efe9);--soft:light-dark(#4b5a51,#a9b8ae);
+--green:#1f5a40;--green2:light-dark(#e6f0ea,#17271f);--deep:light-dark(#163f2e,#0b2219);
+--wood:#c48a4e;--wood2:#e2b483;--wood3:#8d5a2b;--red:#d8432b;--line:light-dark(#d9e3dc,#2a3a31);--card:light-dark(#ffffff,#14201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:18px}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--deep);color:#f2f7f3;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(36px,5vw,64px))}
+.brand{font-weight:600;color:var(--wood2);margin-bottom:18px;font-size:15px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:62ch;color:#cfe0d5;margin-top:16px}
+.rule{display:inline-block;margin-top:22px;background:var(--wood);color:#1d130a;font-weight:800;padding:12px 18px;border-radius:10px;font-size:clamp(17px,2vw,20px)}
+.chain{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.chain::before{content:"";position:absolute;left:6%;right:6%;top:70px;border-top:6px dotted var(--wood2);opacity:.55}
+.chain li{position:relative;text-align:center}
+.chain svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;background:#245c43;border-radius:50%;border:4px solid var(--wood2)}
+.chain li.you svg{border-color:var(--red);background:#2c4f40}
+.chain b{display:block;margin-top:10px;font-size:17px}
+.chain small{display:block;color:#b9cfc1;font-size:14px;line-height:1.4;margin-top:4px}
+.chain li.you small{color:#ffd2c8}
+.tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#2f6e52;color:#eaf5ee}
+.you .tag{background:var(--red);color:#fff}
+@media(max-width:760px){
+ .chain{grid-template-columns:1fr;gap:18px}
+ .chain::before{left:47px;right:auto;top:20px;bottom:20px;border-top:0;border-left:6px dotted var(--wood2)}
+ .chain li{display:grid;grid-template-columns:100px 1fr;gap:14px;text-align:left;align-items:center}
+ .chain svg{max-width:100px}.chain b{margin-top:0}
+}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--green2);border-radius:16px;padding:24px}
+.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:20px;margin-bottom:14px}
+.step.alert .n{background:var(--red)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.road{border:2px solid var(--line);border-radius:16px;padding:24px;background:var(--card)}
+.road.ok{border-color:var(--green)}.road.ko{border-color:var(--red)}
+.road h3{display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.ok .dot{background:var(--green)}.ko .dot{background:var(--red)}
+.road ol{margin:12px 0 0;padding:0;list-style:none}
+.road li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.road li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--wood)}
+.ko li:last-child{color:var(--red);font-weight:600}.ko li:last-child::before{background:var(--red)}
+.ok li:last-child{color:light-dark(var(--green),#7fd1a8);font-weight:600}.ok li:last-child::before{background:var(--green)}
+.why{background:var(--green2)}
+.big{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.25;max-width:30ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:14px 0;border-top:1px solid var(--line)}
+.facts li:first-child{border-top:0;padding-top:0}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:30px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-weight:800;color:var(--wood3);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:3px solid var(--wood);outline-offset:4px}
+details p{margin-top:10px;color:var(--soft)}
+.foot{background:var(--deep);color:#dbe8df}
+.foot .big{color:#fff;max-width:none}
+.foot p{max-width:70ch}
+.src{font-size:14px;color:#a9c2b2;margin-top:18px}
+.src a{color:var(--wood2)}
+</style>
+</head>
+<body>
+
+<section class="band hero"><div class="in">
+ <div class="brand">Splass Design · Información para clientes</div>
+ <h1>El certificado FSC o PEFC se pide con el pedido, no después</h1>
+ <p class="lead">Somos distribuidores con cadena de custodia FSC y PEFC. Para que el tablero llegue a ti como certificado, cada eslabón de la cadena tiene que dejarlo por escrito en el momento de la venta.</p>
+ <div class="rule">Si lo necesitas certificado, dínoslo al hacer el pedido</div>
+
+ <ol class="chain" aria-label="La cadena de custodia, del bosque al cliente final">
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="92" rx="42" ry="9" fill="#173d2c"/><path d="M38 90V72" stroke="#7a4a22" stroke-width="5"/><path d="M38 28c-14 16-20 30-18 44h36c2-14-4-28-18-44z" fill="#4fae74"/><path d="M38 28c8 16 12 30 18 44H38z" fill="#3a8c5a"/><path d="M78 90V70" stroke="#7a4a22" stroke-width="5"/><path d="M78 20c-16 18-22 34-20 50h40c2-16-4-32-20-50z" fill="#66c189"/><path d="M78 20c9 18 14 34 20 50H78z" fill="#45a066"/><path d="M58 92V80" stroke="#7a4a22" stroke-width="4"/><path d="M58 50c-9 10-13 20-12 30h24c1-10-3-20-12-30z" fill="#8fd6a5"/></svg>
+   <div><b>Bosque</b><small>Gestión forestal responsable</small><span class="tag">Certificado</span></div></li>
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="94" rx="42" ry="8" fill="#173d2c"/><path d="M22 90V52l18 10V52l18 10V40h12v50z" fill="#dfe7e2"/><path d="M58 62v28h12V40z" fill="#b8c6be"/><rect x="74" y="70" width="28" height="6" rx="1" fill="#e2b483"/><rect x="74" y="77" width="28" height="6" rx="1" fill="#c48a4e"/><rect x="74" y="84" width="28" height="6" rx="1" fill="#e2b483"/><rect x="28" y="70" width="8" height="8" fill="#245c43"/><rect x="44" y="72" width="8" height="8" fill="#245c43"/><path d="M60 40c0-8 8-10 6-18" stroke="#cfe0d5" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+   <div><b>Fabricante de tablero</b><small>Lo fabrica y lo declara en su factura</small><span class="tag">Cadena de custodia</span></div></li>
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="94" rx="44" ry="8" fill="#173d2c"/><path d="M18 90V50l42-20 42 20v40z" fill="#eef3ef"/><path d="M60 30l42 20v40H60z" fill="#cdd9d2"/><rect x="34" y="62" width="52" height="28" fill="#245c43"/><rect x="38" y="80" width="44" height="5" fill="#c48a4e"/><rect x="38" y="74" width="44" height="5" fill="#e2b483"/><rect x="38" y="68" width="44" height="5" fill="#c48a4e"/><text x="60" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#163f2e" font-family="Archivo,sans-serif">SPLASS</text></svg>
+   <div><b>Splass</b><small>Te lo vendemos con la declaración y nuestro código en factura y albarán</small><span class="tag">Cadena de custodia FSC y PEFC</span></div></li>
+  <li class="you"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="94" rx="42" ry="8" fill="#173d2c"/><rect x="20" y="66" width="80" height="8" rx="2" fill="#c48a4e"/><path d="M26 74v18M94 74v18" stroke="#8d5a2b" stroke-width="6"/><rect x="36" y="34" width="44" height="32" fill="#e2b483"/><rect x="36" y="34" width="44" height="32" fill="none" stroke="#8d5a2b" stroke-width="3"/><path d="M58 34v32" stroke="#8d5a2b" stroke-width="3"/><circle cx="54" cy="50" r="2" fill="#5a3818"/><circle cx="62" cy="50" r="2" fill="#5a3818"/><circle cx="92" cy="34" r="11" fill="#d8432b"/><text x="92" y="39" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">?</text></svg>
+   <div><b>Tu empresa</b><small>Fabriques, vendas o instales, aunque te lo sirvamos mecanizado, necesitas tu propia cadena de custodia</small><span class="tag">¿La tienes?</span></div></li>
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="94" rx="42" ry="8" fill="#173d2c"/><path d="M24 90V52l36-24 36 24v38z" fill="#eef3ef"/><path d="M60 28l36 24v38H60z" fill="#cdd9d2"/><rect x="36" y="62" width="48" height="28" fill="#e2b483"/><path d="M52 62v28M68 62v28" stroke="#8d5a2b" stroke-width="2"/><rect x="34" y="58" width="52" height="5" fill="#8d5a2b"/><circle cx="60" cy="44" r="8" fill="#4fae74"/><path d="M56 44l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+   <div><b>Cliente final</b><small>Recibe un producto certificado solo si no se ha roto ningún eslabón</small><span class="tag">Sello en el producto</span></div></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Qué tienes que hacer</h2>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>Pídelo en el pedido</h3><p>Indica por escrito, en el pedido o en la petición de presupuesto, si lo necesitas FSC o PEFC. Te confirmamos qué referencias están disponibles certificadas.</p></div>
+  <div class="step"><div class="n">2</div><h3>Revisa tu factura y albarán</h3><p>El material certificado sale con la declaración FSC o PEFC y nuestro código de certificado. Esa línea es lo que demuestra que tu material es certificado.</p></div>
+  <div class="step alert"><div class="n">3</div><h3>Si lo vendes o instalas como certificado</h3><p>Comprar tablero certificado no certifica lo que tú entregas. Si facturas a tu cliente o a la obra un producto como FSC o PEFC, necesitas tu propia cadena de custodia.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Mismo tablero, dos resultados</h2>
+ <div class="two">
+  <div class="road ok"><h3><span class="dot"></span>Lo pides certificado</h3><ol>
+   <li>Pedido con «necesito FSC» o «necesito PEFC»</li>
+   <li>Servimos material certificado</li>
+   <li>Factura y albarán con la declaración y nuestro código</li>
+   <li>Tu material consta como certificado</li></ol></div>
+  <div class="road ko"><h3><span class="dot"></span>No lo indicas en el pedido</h3><ol>
+   <li>Pedido sin mencionar certificación</li>
+   <li>Servimos y facturamos sin declaración</li>
+   <li>Semanas después se pide el certificado</li>
+   <li>Ya no se puede certificar esa venta</li></ol></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Aunque no pase por tu taller</h2>
+ <div class="two">
+  <div><p class="big">Te lo servimos cortado, canteado y mecanizado. Lo montas, lo instalas o se lo vendes a tu cliente. Sigues siendo un eslabón de la cadena.</p></div>
+  <ul class="facts">
+   <li><h3>Cuenta quién compra y quién factura</h3><p>Para FSC y PEFC lo que importa es quién compra el material y quién lo vuelve a vender. Si tu empresa nos lo compra y luego lo factura a su cliente, la cadena pasa por ti aunque no toques una sola pieza.</p></li>
+   <li><h3>Sin tu certificado, la declaración se queda en nuestra factura</h3><p>Puedes decir que compras material certificado. Pero si no tienes tu propia cadena de custodia, no puedes ponerla en tu factura, ni en tu presupuesto, ni en la documentación de la obra.</p></li>
+   <li><h3>También si solo instalas</h3><p>Si la obra pide carpintería o mobiliario certificado y tú lo suministras e instalas, el certificado que vale es el tuyo, no el nuestro.</p></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band why"><div class="in cols">
+ <div><h2>¿Por qué no se puede certificar después?</h2><p class="big">Porque la certificación no es un papel que se emite aparte: es lo que pone la factura el día que se vende.</p></div>
+ <ul class="facts">
+  <li><h3>La declaración va en los documentos de venta</h3><p>Las normas de cadena de custodia de FSC y PEFC obligan a que la factura y el albarán lleven la declaración y el código del vendedor en el momento de la venta.</p></li>
+  <li><h3>Las cuentas tienen que cuadrar</h3><p>Cada año un auditor externo comprueba que lo que vendemos como certificado coincide con lo que hemos comprado certificado. Cambiar una factura ya emitida rompe ese control.</p></li>
+  <li><h3>Una declaración a posteriori no es válida</h3><p>Certificar una venta que se hizo sin declaración sería una declaración falsa, y nos podría costar la certificación a nosotros y a todos nuestros clientes.</p></li>
+ </ul>
+</div></section>
+
+<section class="band"><div class="in" style="max-width:860px">
+ <h2>Preguntas frecuentes</h2>
+ <details><summary>Ya me servisteis el pedido. ¿Me podéis mandar ahora el certificado?</summary><p>No. Si la venta se hizo sin declaración FSC o PEFC, no se puede certificar después. Lo que sí podemos hacer es servirte certificado el próximo pedido si nos lo indicas al hacerlo.</p></details>
+ <details><summary>¿Me podéis enviar vuestro certificado de empresa?</summary><p>Sí. Te podemos enviar nuestro certificado de cadena de custodia, y su validez se puede comprobar en las bases de datos públicas de FSC y PEFC. Pero ese documento acredita a Splass, no a un pedido concreto: lo que acredita tu material es la declaración en tu factura.</p></details>
+ <details><summary>Compro tablero certificado. ¿Mi mueble ya es certificado?</summary><p>No. Puedes decir que trabajas con material certificado, pero para poner la declaración o el sello FSC o PEFC en tu mueble necesitas tu propia cadena de custodia. Si no la tienes, la cadena se corta en tu taller.</p></details>
+ <details><summary>Os lo pido mecanizado y va directo a obra. ¿Necesito certificarme?</summary><p>Si tu empresa es la que nos compra y la que factura a la obra o al cliente, sí. Que el material no pase por tu taller no cambia nada: la cadena va de factura en factura, y la tuya también tiene que llevar la declaración y tu código.</p></details>
+ <details><summary>¿Todos los tableros están disponibles certificados?</summary><p>No todas las referencias. Por eso conviene pedirlo desde el presupuesto: te confirmamos disponibilidad y plazo antes de cerrar el pedido.</p></details>
+ <details><summary>Mi cliente o la obra exigen FSC o PEFC. ¿Qué hago?</summary><p>Avísanos desde el principio, en el presupuesto. Y si eres tú quien factura a la obra, sea mueble terminado, piezas mecanizadas o la instalación, vas a necesitar tu propia cadena de custodia.</p></details>
+</div></section>
+
+<section class="band foot"><div class="in">
+ <p class="big">Una línea en el pedido lo resuelve: «Necesito material FSC» o «Necesito material PEFC».</p>
+ <p>Si tienes dudas sobre una obra concreta, habla con tu comercial de Splass antes de hacer el pedido y lo vemos juntos.</p>
+ <p><a href="Splass-Certificacion-FSC-y-PEFC.pdf" download style="display:inline-block;background:var(--wood);color:#1d130a;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none">Descargar en PDF</a></p>
+ <p class="src">Splass Design, S.L. · Torrent (Valencia). Consulta certificados en <a href="https://search.fsc.org/es/">search.fsc.org</a> y <a href="https://www.pefc.org/find-certified">pefc.org</a>.</p>
+</div></section>
+</body>
+</html>
